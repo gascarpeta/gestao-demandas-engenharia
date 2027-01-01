@@ -1,6 +1,7 @@
 const { createPilot } = require("../src/backend/server.cjs");
 const { PostgresRepository } = require("../src/database/repository.cjs");
 const { readFrontendAsset } = require("../src/frontend/assets.cjs");
+const { join } = require("node:path");
 
 let pilot;
 
@@ -22,8 +23,13 @@ module.exports = async function portfolio(req, res) {
   try {
     if (!process.env.DATABASE_URL) return reply(503, "Banco da demonstração ainda em configuração.");
     if (!pilot) {
+      const connection = new URL(process.env.DATABASE_URL);
+      if (connection.hostname.endsWith(".pooler.supabase.com")) {
+        connection.searchParams.set("sslmode", "verify-full");
+        connection.searchParams.set("sslrootcert", join(__dirname, "../src/database/supabase-prod-ca.crt"));
+      }
       pilot = createPilot({
-        repository: new PostgresRepository({ readOnly: true, poolSize: 1 }),
+        repository: new PostgresRepository({ connectionString: connection.href, readOnly: true, poolSize: 1 }),
         collectMetrics: false,
         readAsset: name => {
           const asset = readFrontendAsset(name);

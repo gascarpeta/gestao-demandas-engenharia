@@ -20,9 +20,13 @@ Os arquivos principais de configuração e o inicializador ficam na raiz. Consul
 
 ## Demonstração pública
 
+[Abrir a demonstração online](https://gestao-demandas-engenharia.vercel.app/)
+
 A demonstração usa apenas empresas, perfis e demandas fictícias. O catálogo contém os rótulos “Demanda 1” a “Demanda 21”. Na Vercel, a função expõe a interface e as consultas e bloqueia gravações no banco compartilhado. A instalação local mantém as ações de edição.
 
 Para preparar um projeto PostgreSQL separado no Supabase, configure uma conexão administrativa temporária em `DATABASE_URL` e execute `npm ci` seguido de `node tools/prepare-portfolio-db.cjs`. O comando aplica as migrações e carrega 2.000 demandas fictícias em um banco vazio. Configure a função da Vercel com `DATABASE_URL` por meio de uma conta de leitura que possua acesso ao schema `engineering`, às tabelas e às sequências desse schema. Mantenha a conexão configurada no servidor.
+
+A função verifica o certificado da conexão com o pooler do Supabase. O certificado público da autoridade certificadora está em `src/database/supabase-prod-ca.crt`. [Configuração de TLS do Supabase](https://supabase.com/docs/guides/platform/ssl-enforcement)
 
 Para adaptar a interface à identidade visual da sua equipe, consulte o [guia de alteração do frontend](docs/GUIA-FRONTEND.md). Comece por `src/frontend/styles/theme.css`, que controla as cores e a tipografia, e `src/frontend/styles/layout.css`, que controla o layout geral. As telas e seus estilos ficam separados por módulo.
 
