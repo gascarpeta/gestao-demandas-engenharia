@@ -7,6 +7,7 @@
     }
   },
   "rewrites": [
+    { "source": "/", "destination": "/api/portfolio?portfolio_path=/" },
     { "source": "/:path*", "destination": "/api/portfolio?portfolio_path=/:path*" }
   ]
 }
