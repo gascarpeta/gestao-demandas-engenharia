@@ -1,0 +1,371 @@
+/* Janelas de demandas e empresas, controles e histórico. */
+/* Janelas flutuantes que podem ser movidas, redimensionadas e minimizadas. */
+.floating-window {
+  position: fixed;
+  inset: auto;
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sheet);
+  width: min(610px, calc(100% - 24px));
+  max-width: none;
+  max-height: 100dvh;
+  overflow: hidden;
+  z-index: 20;
+  color: inherit;
+  background: var(--raised);
+  box-shadow: var(--shadow-sheet);
+}
+dialog[open] {
+  animation: reveal var(--ease);
+}
+.floating-window[hidden] {
+  display: none;
+}
+.window-content {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.dialog-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--raised);
+}
+.floating-window .dialog-heading {
+  cursor: move;
+  touch-action: none;
+}
+.window-title {
+  min-width: 0;
+}
+.window-controls {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+}
+.window-controls .icon-button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: var(--signal);
+}
+.window-controls span {
+  font-size: 18px;
+  line-height: 1;
+}
+.moving-window,
+.moving-window * {
+  user-select: none !important;
+}
+.window-grip {
+  position: absolute;
+  z-index: 2;
+  touch-action: none;
+}
+.window-grip[data-edge="n"],
+.window-grip[data-edge="s"] {
+  left: 12px;
+  right: 12px;
+  height: 6px;
+  cursor: ns-resize;
+}
+.window-grip[data-edge="n"] {
+  top: 0;
+}
+.window-grip[data-edge="s"] {
+  bottom: 0;
+}
+.window-grip[data-edge="e"],
+.window-grip[data-edge="w"] {
+  top: 12px;
+  bottom: 12px;
+  width: 6px;
+  cursor: ew-resize;
+}
+.window-grip[data-edge="e"] {
+  right: 0;
+}
+.window-grip[data-edge="w"] {
+  left: 0;
+}
+.window-grip:is(
+  [data-edge="nw"],
+  [data-edge="ne"],
+  [data-edge="sw"],
+  [data-edge="se"]
+) {
+  width: 12px;
+  height: 12px;
+}
+.window-grip[data-edge="nw"] {
+  top: 0;
+  left: 0;
+  cursor: nwse-resize;
+}
+.window-grip[data-edge="ne"] {
+  top: 0;
+  right: 0;
+  cursor: nesw-resize;
+}
+.window-grip[data-edge="sw"] {
+  bottom: 0;
+  left: 0;
+  cursor: nesw-resize;
+}
+.window-grip[data-edge="se"] {
+  bottom: 0;
+  right: 0;
+  cursor: nwse-resize;
+}
+.window-grip[data-edge="se"]::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid var(--muted);
+  border-bottom: 1px solid var(--muted);
+}
+.floating-window[data-window-state="maximized"] .dialog-heading {
+  cursor: default;
+}
+.floating-window:not([data-window-state="normal"]) .window-grip {
+  display: none;
+}
+.floating-window[data-window-state="minimized"] .window-content {
+  overflow: hidden;
+}
+.floating-window[data-window-state="minimized"] .dialog-heading {
+  height: 100%;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 0;
+}
+.floating-window[data-window-state="minimized"]
+  :is(.dialog-body, .window-title p) {
+  display: none;
+}
+.floating-window[data-window-state="minimized"] h2 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dialog-heading h2 {
+  font-size: 19px;
+  overflow-wrap: anywhere;
+  font-weight: var(--weight-heading);
+}
+.dialog-body {
+  padding: 18px 20px;
+  overflow-wrap: anywhere;
+}
+.form-grid,
+dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.full {
+  grid-column: 1/-1;
+}
+.dialog-body label {
+  display: grid;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: var(--weight-heading);
+  font-family: var(--font-interface);
+}
+.dialog-body label[hidden] {
+  display: none;
+}
+.dialog-body select:disabled {
+  color: var(--muted);
+  border-color: var(--line);
+}
+@supports (appearance: base-select) and selector(::picker(select)) {
+  select[name="service"],
+  select[name="service"]::picker(select) {
+    appearance: base-select;
+  }
+  select[name="service"]::picker(select) {
+    margin-block: 4px;
+    padding: 4px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-control);
+    color: var(--text);
+    background: var(--raised);
+    box-shadow: var(--shadow-sheet);
+  }
+  select[name="service"]::picker-icon {
+    color: var(--muted);
+  }
+  select[name="service"] option {
+    padding: 7px 10px;
+    border-radius: 4px;
+  }
+  select[name="service"] option:disabled {
+    color: var(--muted);
+  }
+  select[name="service"] option:checked {
+    background: var(--surface);
+    color: var(--text);
+  }
+  select[name="service"]
+    option:not(:disabled):is(:hover, :focus-visible, :focus) {
+    background: var(--hover);
+    color: var(--text);
+    outline: 0;
+  }
+  select[name="service"] option::checkmark {
+    color: var(--signal);
+  }
+}
+.dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+.inline-status {
+  margin-bottom: 12px;
+  padding: 8px 11px;
+  background: transparent;
+  color: var(--signal);
+  border: 1px solid var(--line-strong);
+  border-left: 2px solid var(--signal);
+  border-radius: 0;
+}
+.inline-status.error {
+  color: var(--late);
+  border-left-color: var(--late);
+}
+.history {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 15px;
+}
+.history li {
+  background: var(--surface);
+  padding: 7px 9px;
+  border-radius: 0;
+  border-left: 2px solid var(--line-strong);
+  white-space: pre-wrap;
+}
+[data-window-form="note-form"] .row,
+[data-window-form="client-form"] .row {
+  margin-top: 10px;
+}
+.floating-window textarea[name="analysis"] {
+  width: 100%;
+  margin-top: 5px;
+  font-family: var(--font-interface);
+}
+
+.event-dialog {
+  width: min(455px, calc(100% - 24px));
+  border-radius: var(--radius-sheet);
+}
+.event-dialog .dialog-heading {
+  padding: 14px 16px;
+}
+.event-dialog .dialog-body {
+  padding: 14px 16px;
+}
+.event-date {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  margin: 9px 0;
+  font-size: 12.5px;
+}
+.event-date svg {
+  color: var(--muted);
+}
+.note-timeline {
+  margin: 9px 0 14px;
+  padding: 0 0 0 11px;
+  list-style: none;
+  border-left: 1px solid var(--line-strong);
+}
+.note-timeline li {
+  position: relative;
+  background: var(--surface);
+  padding: 9px 11px;
+  border-radius: 0;
+  margin: 0 0 6px;
+}
+.note-timeline li::before {
+  content: "";
+  position: absolute;
+  left: -15px;
+  top: 14px;
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  background: var(--signal);
+}
+.note-meta {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 3px;
+  font-size: 12.5px;
+}
+.note-timeline p {
+  white-space: pre-wrap;
+  font-size: 13px;
+  font-family: var(--font-interface);
+}
+.schedule-editor,
+.schedule-history {
+  padding: 8px 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-family: var(--font-interface);
+}
+.schedule-editor summary,
+.schedule-history summary {
+  color: var(--signal);
+  cursor: pointer;
+  font-weight: var(--weight-heading);
+}
+[data-window-form="schedule-form"] {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+[data-window-form="schedule-form"] .form-error {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+@media (max-width: 450px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .dialog-body,
+  .dialog-heading {
+    padding: 14px;
+  }
+}

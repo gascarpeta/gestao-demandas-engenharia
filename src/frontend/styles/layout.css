@@ -1,0 +1,211 @@
+/* Estrutura da página, menu lateral, marca, cabeçalho e adaptação para telas pequenas. */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+}
+
+/* Menu lateral e seletor de perfil. */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  background: var(--shell);
+  padding: 18px 0 14px;
+  border-right: 1px solid var(--line);
+}
+.brand {
+  padding: 0 18px;
+}
+.brand-logo {
+  display: block;
+  max-width: 100%;
+  width: var(--brand-logo-width);
+  height: auto;
+}
+.brand strong {
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.brand small,
+.profile small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+.profile small {
+  font-family: var(--mono);
+}
+nav {
+  display: grid;
+  gap: 1px;
+  padding: 0 10px;
+}
+nav button {
+  border: 1px solid transparent;
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  justify-content: flex-start;
+  background: transparent;
+  color: var(--muted);
+  white-space: nowrap;
+  padding: 9px 10px;
+}
+nav button:hover {
+  color: var(--text-hover);
+  background: var(--hover);
+}
+nav button svg {
+  color: var(--soft-text);
+}
+nav button[aria-current] {
+  color: var(--text);
+  background: var(--raised);
+  border-left-color: var(--signal);
+  font-weight: 700;
+}
+nav button[aria-current] svg {
+  color: var(--signal);
+}
+.profile {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding: 16px 18px 0;
+}
+.profile label {
+  font-size: 11px;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--mono);
+}
+.profile select {
+  width: 100%;
+  color: var(--text);
+  background: var(--input);
+}
+.profile small {
+  margin-top: 8px;
+}
+
+main {
+  min-width: 0;
+  background: var(--background);
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  background: var(--shell);
+  border-bottom: 1px solid var(--line);
+  padding: 11px clamp(20px, 3vw, 40px);
+  font-size: 13px;
+  color: var(--muted);
+}
+.topbar strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.topbar span:last-child {
+  font-family: var(--mono);
+}
+.divider {
+  margin: 0 8px;
+  color: var(--soft-text);
+}
+.content {
+  max-width: var(--content-max-width);
+  margin: auto;
+  padding: 26px clamp(18px, 2.4vw, 36px) 44px;
+}
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+h1 {
+  font-size: clamp(22px, 2.4vw, 28px);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  font-weight: var(--weight-heading);
+}
+
+@media (max-width: 760px) {
+  body {
+    display: block;
+  }
+  .sidebar {
+    position: static;
+    height: auto;
+    gap: 12px;
+    padding: 12px 0;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 0 15px;
+  }
+  nav button {
+    font-size: 13px;
+    padding: 6px 8px;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+  }
+  nav button[aria-current] {
+    border-left: 0;
+    border-bottom-color: var(--signal);
+  }
+  nav svg {
+    width: 15px;
+    height: 15px;
+  }
+  .brand {
+    padding: 0 15px;
+  }
+  .profile {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 6px 9px;
+    padding: 9px 15px 0;
+  }
+  .profile label {
+    margin: 0;
+  }
+  .profile small {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .profile select {
+    padding: 4px 8px;
+  }
+  .topbar {
+    min-height: 44px;
+    padding: 8px 15px;
+  }
+  .content {
+    padding: 18px 15px 30px;
+  }
+  .page-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+}
+@media (max-width: 450px) {
+  .topbar {
+    font-size: 11px;
+  }
+}

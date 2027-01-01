@@ -1,0 +1,323 @@
+/* Equipe, distribuição e importação de planilhas. */
+.pilot-form {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px;
+}
+.pilot-form label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  min-width: 0;
+}
+.pilot-form input {
+  max-width: 100%;
+}
+.pilot-form .form-error {
+  flex-basis: 100%;
+}
+.pilot-panel {
+  margin-bottom: 20px;
+}
+.transfer-form {
+  display: grid;
+  align-items: start;
+}
+/* Área de seleção, balanceamento e distribuição de demandas. */
+.distribution-workspace {
+  overflow: clip;
+}
+.distribution-levels {
+  gap: 8px;
+}
+.distribution-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.distribution-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.distribution-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.distribution-overview > div,
+.distribution-overview > button {
+  background: var(--raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  padding: 12px 14px;
+  display: grid;
+  gap: 3px;
+  text-align: left;
+  justify-content: stretch;
+}
+.distribution-overview > button:hover,
+.distribution-overview > button[aria-pressed="true"] {
+  border-color: var(--signal);
+}
+.distribution-overview strong {
+  font: 700 23px/1.2 var(--mono);
+}
+.distribution-overview span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.distribution-rule {
+  font-size: 12.5px;
+}
+.distribution-levels button {
+  min-width: 54px;
+}
+.distribution-levels button[aria-pressed="true"] {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--signal-ink);
+}
+.distribution-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(235px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.distribution-layout > section,
+#distribution-review {
+  border: 1px solid var(--line);
+  background: var(--input);
+  padding: 14px;
+  min-width: 0;
+}
+.distribution-layout h3,
+#distribution-review h3 {
+  font-size: 15px;
+  margin: 0 0 10px;
+}
+.distribution-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.distribution-filters :is(input, select) {
+  width: 100%;
+}
+.distribution-demands .table-scroll {
+  min-width: 0;
+}
+.distribution-demands #transfer-rows .table-scroll {
+  max-height: 460px;
+  overflow: auto;
+}
+.distribution-demands #transfer-rows thead {
+  position: sticky;
+  top: 0;
+  background: var(--input);
+  z-index: 2;
+}
+.distribution-demands table {
+  min-width: 570px;
+}
+.distribution-demands td {
+  padding: 8px;
+  font-size: 12px;
+}
+.distribution-demands td:first-child {
+  white-space: nowrap;
+}
+.distribution-demands td small {
+  display: block;
+}
+.distribution-grip {
+  color: var(--muted);
+  cursor: grab;
+  margin-left: 5px;
+  padding: 3px;
+  font-size: 14px;
+  user-select: none;
+}
+.distribution-person {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  padding: 10px;
+  margin-bottom: 8px;
+  background: var(--surface);
+}
+.distribution-person:hover {
+  border-color: var(--line-strong);
+}
+.distribution-person small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.distribution-person p {
+  margin: 5px 0;
+  font-size: 12px;
+}
+.distribution-person-load {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+  margin: 8px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.distribution-person-load strong {
+  color: var(--text);
+}
+.distribution-person meter {
+  width: 100%;
+  height: 8px;
+  margin-bottom: 7px;
+}
+.distribution-person button {
+  font-size: 12px;
+  padding: 4px 8px;
+}
+.distribution-person.is-drop-target {
+  border-color: var(--signal);
+  background: color-mix(in srgb, var(--signal) 14%, var(--surface));
+}
+.is-distribution-dragging .distribution-person {
+  border-style: dashed;
+}
+.distribution-actions {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+}
+@media (min-width: 851px) {
+  .distribution-team {
+    position: sticky;
+    top: 56px;
+  }
+  #distribution-people {
+    max-height: min(46vh, 440px);
+    overflow: auto;
+  }
+}
+.distribution-planned,
+.distribution-person .distribution-planned {
+  color: var(--signal);
+}
+.distribution-planned button {
+  padding: 0 4px;
+}
+#distribution-review,
+#distribution-history {
+  scroll-margin-top: 20px;
+}
+.distribution-preview-loads {
+  margin: 12px 0 16px;
+}
+.distribution-auto-scope {
+  font-size: 12px;
+  margin: 8px 0;
+}
+#distribution-history {
+  border: 1px solid var(--line);
+  background: var(--input);
+  padding: 14px;
+  min-width: 0;
+}
+#distribution-history .table-scroll {
+  margin-top: 12px;
+  max-height: 420px;
+  overflow: auto;
+}
+#distribution-history thead {
+  position: sticky;
+  top: 0;
+  background: var(--input);
+  z-index: 1;
+}
+#distribution-history .distribution-history-note {
+  white-space: pre-wrap;
+  min-width: 210px;
+}
+.distribution-review-group {
+  border-top: 1px solid var(--line);
+  padding: 7px 0;
+}
+.distribution-review-group ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  max-height: 220px;
+  overflow: auto;
+}
+#distribution-review label {
+  margin: 12px 0;
+}
+@media (max-width: 1050px) {
+  .distribution-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 850px) {
+  .distribution-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .distribution-actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 600px) {
+  .distribution-overview {
+    grid-template-columns: 1fr;
+  }
+  .distribution-top-actions {
+    width: 100%;
+  }
+  .distribution-top-actions button {
+    flex: 1;
+  }
+}
+.transfer-form .transfer-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.transfer-form input[type="checkbox"] {
+  width: auto;
+  accent-color: var(--signal);
+}
+.transfer-selection-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+}
+#transfer-count {
+  font-size: 13px;
+  font-weight: 600;
+}
+#transfer-rows {
+  margin-top: 12px;
+}
+#transfer-rows tbody tr:has(input:checked) {
+  background: color-mix(in srgb, var(--signal) 11%, var(--surface));
+}
+@media (any-pointer: fine) {
+  #transfer-rows tbody {
+    cursor: crosshair;
+    user-select: none;
+  }
+}
+.transfer-marquee {
+  position: fixed;
+  z-index: 15;
+  pointer-events: none;
+  border: 1px solid var(--signal);
+  background: color-mix(in srgb, var(--signal) 18%, transparent);
+}

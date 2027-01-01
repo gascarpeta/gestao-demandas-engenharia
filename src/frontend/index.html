@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Estrutura principal das telas do sistema. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101315">
+  <title>Piloto de demandas da Engenharia</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Carrega os dados iniciais, as regras e os controles da interface. -->
+  <script defer src="/pilot-data.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="view.js"></script>
+  <script defer src="controller.js"></script>
+</head>
+<body>
+  <!-- Menu de navegação e perfil ativo. -->
+  <aside class="sidebar">
+    <!-- Identificação visual da equipe. O logotipo oficial pode ser colocado aqui. -->
+    <div class="brand"><strong>Engenharia</strong><small>Gestão de demandas</small></div>
+    <nav id="navigation" aria-label="Navegação principal"></nav>
+    <div class="profile"><label for="profile">Perfil de demonstração</label><select id="profile"></select><small>Dados fictícios • Piloto local</small></div>
+  </aside>
+  <!-- Área onde as telas e os dados são exibidos. -->
+  <main>
+    <header class="topbar"><span>Engenharia <span class="divider">/</span> <strong id="location"></strong></span><span id="today"></span></header>
+    <div id="screen" class="content"></div>
+  </main>
+  <!-- Modelo utilizado para criar as janelas de demandas e empresas. -->
+  <template id="window-template"><dialog class="floating-window" aria-modal="false">
+    <div class="window-content"></div>
+    <span class="window-grip" data-edge="n" aria-hidden="true"></span>
+    <span class="window-grip" data-edge="ne" aria-hidden="true"></span>
+    <span class="window-grip" data-edge="e" aria-hidden="true"></span>
+    <span class="window-grip" data-edge="se" aria-hidden="true"></span>
+    <span class="window-grip" data-edge="s" aria-hidden="true"></span>
+    <span class="window-grip" data-edge="sw" aria-hidden="true"></span>
+    <span class="window-grip" data-edge="w" aria-hidden="true"></span>
+    <span class="window-grip" data-edge="nw" aria-hidden="true"></span>
+  </dialog></template>
+  <div id="message" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+

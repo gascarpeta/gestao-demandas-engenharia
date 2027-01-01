@@ -1,0 +1,15 @@
+node_modules/
+.vercel/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.sqlite
+*.sqlite-*
+*.xlsx
+*.xls
+*.csv
+*.ndjson

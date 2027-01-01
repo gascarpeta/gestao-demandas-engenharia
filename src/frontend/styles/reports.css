@@ -1,0 +1,218 @@
+/* Indicadores, relatórios e monitoramento da coordenação. */
+/* Filtros e indicadores dos relatórios do coordenador. */
+.kpi-filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) minmax(180px, 1.6fr) repeat(
+      2,
+      minmax(125px, 1fr)
+    );
+  gap: 14px;
+  padding: 18px 16px;
+  align-items: end;
+}
+.kpi-filters label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 0;
+}
+.kpi-filters :is(select, input) {
+  width: 100%;
+  font-weight: 400;
+}
+.kpi-filters button {
+  justify-self: start;
+  min-height: 43px;
+  white-space: nowrap;
+}
+.kpi-filter-actions {
+  grid-column: span 3;
+}
+.kpi-help {
+  padding: 0 16px 16px;
+  font-size: 12.5px;
+}
+.kpi-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0 16px 18px;
+}
+.kpi-metric {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  padding: 14px 16px;
+  background: var(--raised);
+}
+.kpi-metric span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+.kpi-metric strong {
+  display: block;
+  font: 700 28px/1.4 var(--mono);
+  margin-top: 4px;
+  border: 0;
+  background: none;
+}
+.kpi-metric .green {
+  color: var(--success);
+}
+.kpi-metric .blue {
+  color: var(--progress);
+}
+.kpi-metric .red {
+  color: var(--late);
+}
+/* Painel de monitoramento, indicadores e resultado da manutenção. */
+.monitor-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px;
+  color: var(--muted);
+}
+.monitor-metrics {
+  padding-bottom: 16px;
+}
+.monitor-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px;
+}
+.monitor-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  min-width: 0;
+}
+.monitor-filters select {
+  width: 100%;
+}
+.monitor-details,
+.monitor-empty {
+  padding: 0 16px 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.monitor-details summary {
+  cursor: pointer;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.maintenance-result {
+  border-top: 1px solid var(--line);
+  padding: 16px;
+  font-size: 13px;
+}
+.maintenance-result .monitor-status {
+  padding: 0 0 10px;
+}
+.maintenance-result p,
+.maintenance-result details {
+  margin: 8px 0;
+}
+.maintenance-result summary {
+  cursor: pointer;
+}
+.maintenance-result ul {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+.maintenance-result li {
+  padding: 4px 0;
+}
+.maintenance-result .badge {
+  margin-left: 8px;
+}
+#monitor-events th,
+#monitor-events td {
+  vertical-align: top;
+}
+#monitor-events .text-button {
+  padding: 4px 0 0;
+}
+@media (max-width: 650px) {
+  .monitor-filters {
+    grid-template-columns: 1fr;
+  }
+  .monitor-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.kpi-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--line);
+}
+.kpi-heading p {
+  font-size: 12.5px;
+  margin-top: 3px;
+}
+.kpi-by-service {
+  max-height: 300px;
+  overflow: auto;
+}
+.kpi-records {
+  max-height: 470px;
+  overflow: auto;
+}
+.kpi-by-service thead,
+.kpi-records thead {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+.kpi-by-service .text-button {
+  white-space: normal;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 0;
+}
+.kpi-export {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  padding: 8px 12px;
+  text-decoration: none;
+  background: var(--input);
+  font-size: 13px;
+}
+.kpi-export:hover {
+  background: var(--hover);
+}
+#kpi-results[aria-busy="true"] {
+  opacity: 0.65;
+}
+#kpi-results .result-count {
+  justify-content: center;
+}
+@media (max-width: 1100px) {
+  .kpi-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kpi-filter-actions {
+    grid-column: span 1;
+  }
+}
+@media (max-width: 600px) {
+  .kpi-metrics,
+  .kpi-filters {
+    grid-template-columns: 1fr;
+  }
+  .kpi-filters button {
+    justify-self: stretch;
+  }
+}

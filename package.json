@@ -1,0 +1,25 @@
+{
+  "name": "engenharia-demandas-postgresql",
+  "version": "1.2.2",
+  "description": "",
+  "main": "src/backend/server.cjs",
+  "scripts": {
+    "check": "node tools/check.cjs",
+    "test": "node --test tests/piloto.test.cjs tests/database.test.cjs",
+    "audit:load": "node tools/audit-load.cjs",
+    "db:migrate": "node src/database/migrate.cjs",
+    "migrate:pilot": "node tools/migrate-pilot.cjs",
+    "start": "node src/backend/server.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "pg": "8.23.1"
+  },
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  }
+}

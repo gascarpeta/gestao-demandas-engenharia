@@ -1,0 +1,65 @@
+/* Identidade visual: comece por este arquivo para aplicar o padrão da empresa. */
+:root {
+  /* Tema, fontes e tamanhos gerais */
+  --color-scheme: dark;
+  --font-family: "Segoe UI", system-ui;
+  --font-interface: var(--font-family), sans-serif;
+  --font-page: var(--font-family), -apple-system, sans-serif;
+  --font-size: 15px;
+  --line-height: 1.5;
+  --mono:
+    ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono",
+    monospace;
+  --weight-heading: 650;
+
+  /* Texto e fundos */
+  --text: #f0f4f8;
+  --muted: #adb8c4;
+  --soft-text: #94a3b3;
+  --text-hover: #ffffff;
+  --background: #101315;
+  --shell: #15191e;
+  --surface: #19232e;
+  --raised: #202c3a;
+  --input: #151c24;
+  --hover: #283746;
+
+  /* Bordas e contornos */
+  --line: #293644;
+  --line-strong: #414f61;
+  --line-hover: #536174;
+  --radius-control: 6px;
+  --radius-panel: 9px;
+  --radius-sheet: 9px;
+
+  /* Cor principal da marca, botões e estados das demandas */
+  --signal: #d6b84e;
+  --signal-hover: #ead06c;
+  --signal-ink: #211a0a;
+  --late: #e78670;
+  --wait: #ddaf7a;
+  --progress: #92b2ed;
+  --success: #78c7a4;
+  --danger-ink: #241410;
+  --danger-hover: #ee9a87;
+
+  /* Medidas principais do layout */
+  --sidebar-width: 216px;
+  --brand-logo-width: 140px;
+  --content-max-width: 1480px;
+  --calendar-width: 216px;
+  --calendar-width-compact: 190px;
+  --home-columns: 4;
+  --home-grid-gap: 20px;
+  --home-card-height: 160px;
+
+  /* Sombras e transições */
+  --shadow-sheet: 0 24px 60px -16px #00000080;
+  --shadow-toast: 0 10px 28px -10px #0000006e;
+  --ease: 140ms ease-out;
+
+  color-scheme: var(--color-scheme);
+  font: var(--font-size)/var(--line-height) var(--font-page);
+  color: var(--text);
+  background: var(--background);
+}

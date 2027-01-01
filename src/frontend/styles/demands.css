@@ -1,0 +1,53 @@
+/* Pendências por empresa e filtros da aba Demandas. */
+/* Grupos de pendências por empresa na aba Demandas. */
+.tracking-group th {
+  background: var(--raised);
+  font-family: var(--font-interface);
+  white-space: normal;
+}
+.tracking-group th:first-child,
+.tracking-group th:last-child {
+  padding: 0;
+}
+.tracking-group strong {
+  font-size: 13px;
+  color: var(--text);
+}
+.company-toggle {
+  width: 100%;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+}
+.company-toggle:focus-visible {
+  outline-offset: -2px;
+}
+.company-toggle svg {
+  width: 14px;
+  height: 14px;
+  color: var(--signal);
+  flex: none;
+}
+.company-toggle[aria-expanded="false"] svg {
+  transform: rotate(-90deg);
+}
+.company-toggle small {
+  font-family: var(--mono);
+  font-weight: 400;
+}
+.company-demands[hidden] {
+  display: none;
+}
+.panel-heading:has(+ .table-scroll .tracking-group) {
+  flex-wrap: wrap;
+}
+.agenda-filter-note {
+  align-self: center;
+  color: var(--muted);
+  font-size: 12px;
+}

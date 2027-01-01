@@ -1,0 +1,56 @@
+/* Aparência do relatório exportado para impressão ou PDF. */
+:root {
+  --report-font: Arial, sans-serif;
+  --report-text: #1b2531;
+  --report-line: #d5dce3;
+  --report-heading: #edf0f5;
+}
+body {
+  font: 13px var(--report-font);
+  color: var(--report-text);
+  margin: 32px;
+}
+h1 {
+  font-size: 24px;
+}
+h2 {
+  font-size: 17px;
+  margin-top: 24px;
+}
+p {
+  margin: 8px 0;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 11px;
+  margin-top: 12px;
+}
+th,
+td {
+  border: 1px solid var(--report-line);
+  padding: 7px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+th {
+  background: var(--report-heading);
+}
+tr {
+  break-inside: avoid;
+}
+thead {
+  display: table-header-group;
+}
+@media print {
+  .print-button {
+    display: none;
+  }
+  body {
+    margin: 0;
+  }
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+}

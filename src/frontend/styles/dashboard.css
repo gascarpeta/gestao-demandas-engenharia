@@ -1,0 +1,83 @@
+/* Cartões e estrutura da tela inicial. */
+.content.home-screen {
+  max-width: none;
+  padding: 16px clamp(14px, 1.6vw, 26px) 36px;
+}
+.home-intro {
+  text-align: center;
+  margin: 0 auto 28px;
+  padding: 0 8px;
+}
+.home-intro h1 {
+  font-size: clamp(22px, 2.2vw, 29px);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.home-intro p {
+  font: 14px/1.5 var(--font-interface);
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+/* Cartões de acesso aos módulos da tela inicial. */
+.home-modules {
+  display: grid;
+  grid-template-columns: repeat(var(--home-columns), minmax(0, 1fr));
+  gap: var(--home-grid-gap);
+}
+.home-module {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  min-width: 0;
+  min-height: var(--home-card-height);
+  padding: 18px 16px;
+  border-radius: var(--radius-panel);
+  border: 1px solid var(--line);
+  background: var(--raised);
+  color: var(--text);
+}
+.home-module svg {
+  width: 23px;
+  height: 23px;
+  color: var(--signal);
+  margin-bottom: 7px;
+  flex: none;
+}
+.home-module strong {
+  font-size: 17px;
+  line-height: 1.25;
+  font-weight: var(--weight-heading);
+}
+.home-module span {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+  font-weight: 400;
+  max-width: 25ch;
+}
+@media (max-width: 1050px) {
+  .home-modules {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 500px) {
+  .home-modules {
+    gap: 10px;
+  }
+  .home-module {
+    min-height: 132px;
+    padding: 13px 9px;
+  }
+  .home-module strong {
+    font-size: 15px;
+  }
+  .home-module span {
+    font-size: 12px;
+  }
+  .home-intro {
+    margin-bottom: 20px;
+  }
+}
