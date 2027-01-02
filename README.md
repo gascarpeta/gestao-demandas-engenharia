@@ -1,5 +1,7 @@
 # Gestão interna de demandas da Engenharia
 
+> **[Acessar demonstração online](https://gestao-demandas-engenharia.vercel.app/) — Visualize o sistema com dados fictícios, sem instalação.**
+
 Projeto de portfólio com dados fictícios e um catálogo genérico de serviços. Aplicação web para o coordenador e os funcionários N1, N2 e N3. Utiliza Node.js 24, JavaScript, HTML, CSS e PostgreSQL 17 com Docker Compose. Os registros de empresas identificam as demandas e prospecções atendidas pela Engenharia.
 
 ## Organização do projeto
@@ -19,8 +21,6 @@ docs/           Notas técnicas e guias
 Os arquivos principais de configuração e o inicializador ficam na raiz. Consulte as [notas técnicas](docs/AUDITORIA.md) para as alterações e os resultados das verificações locais.
 
 ## Demonstração pública
-
-[Abrir a demonstração online](https://gestao-demandas-engenharia.vercel.app/)
 
 A demonstração usa apenas empresas, perfis e demandas fictícias. O catálogo contém os rótulos “Demanda 1” a “Demanda 21”. Na Vercel, a função expõe a interface e as consultas e bloqueia gravações no banco compartilhado. A instalação local mantém as ações de edição.
 
